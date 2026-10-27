@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{AC6C9D8A-3166-490D-858B-A478671F4300}</ProjectGuid>
+    <ProjectGuid>{41257BB5-3DD3-A3E6-0142-7263675E5079}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <RootNamespace>BAITAPTRENLOP</RootNamespace>
     <AssemblyName>BAITAPTRENLOP</AssemblyName>
