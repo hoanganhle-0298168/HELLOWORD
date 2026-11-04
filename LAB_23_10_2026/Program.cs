@@ -12,7 +12,7 @@ namespace LAB_23_10_2026
         {
             Console.WriteLine("Nhap so hang");
             int m = Convert.ToInt32(Console.ReadLine());
-            Console.WriteLine("Nhap so cot");
+            Console.WriteLine("Nhap so cot"); 
             int n = Convert.ToInt32(Console.ReadLine());
             int[,] A = new int[m, n];
 
