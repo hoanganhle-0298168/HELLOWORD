@@ -1,7 +1,9 @@
 <Solution>
   <Project Path="BAITAPTRENLOP/BAITAPTRENLOP.csproj" />
+  <Project Path="LAB_10_11_2026/LAB_10_11_2026.csproj" Id="689a9aa2-0983-4c0e-b3a5-705d4fc46830" />
   <Project Path="LAB_23_10_2026/LAB_23_10_2026.csproj" Id="0464af87-564c-4f44-b5e1-2a3fbf23c90a" />
   <Project Path="LAB_27_10_2026/LAB_27_10_2026.csproj" Id="73be0106-cfb7-445e-a037-1ed9c8b0c9d2" />
   <Project Path="LAB_30_10_2026/LAB_30_10_2026.csproj" Id="5a066fa7-b2ee-4720-8a72-e27a3f00dbd1" />
   <Project Path="LAB_3_11_2026/LAB_3_11_2026.csproj" Id="a277c637-5e6a-4eee-bbae-4ad958ea1e9b" />
+  <Project Path="LAB_6_11_2026/LAB_6_11_2026.csproj" Id="3d95f03f-b6c7-4810-8400-834ec315b31b" />
 </Solution>
