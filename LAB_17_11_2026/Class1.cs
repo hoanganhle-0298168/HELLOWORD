@@ -16,59 +16,20 @@ namespace LAB_17_11_2026
     {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            UIDocument uidoc = commandData.Application.ActiveUIDocument;
-            ICollection<ElementId> selectedIds = uidoc.Selection.GetElementIds();
-            TaskDialog.Show("Revit", "Số lượng đối tượng được chọn: " + selectedIds.Count.ToString());
+            Document doc = commandData.Application.ActiveUIDocument.Document;
+            FilteredElementCollector collector = new FilteredElementCollector(doc);
 
-            ICollection<ElementId> selectedWallIds = new List<ElementId>();
-            ICollection<ElementId> selectedFloor = new List<ElementId>();
-            ICollection<ElementId> selectedColumn = new List<ElementId>();
+            ElementCategoryFilter filter = new ElementCategoryFilter(BuiltInCategory.OST_Materials);
+            IList<Element> matList = collector.WherePasses(filter).WhereElementIsNotElementType().ToElements();
 
-            FilteredElementCollector collector = new FilteredElementCollector(uidoc.Document);
-            ICollection<Element> elementColumns = collector.OfClass(typeof(FamilyInstance)).OfCategory(BuiltInCategory.OST_StructuralColumns).ToElements();
+            StringBuilder result = new StringBuilder();
 
-            foreach (ElementId id in selectedIds)
+            foreach (Element ele in matList)
             {
-                Element elements1 = uidoc.Document.GetElement(id);
-                if (elements1 is Wall)
-                {
-                    selectedWallIds.Add(id);
-                }
-                if (elements1 is Floor)
-                {
-                    selectedFloor.Add(id);
-                }
-            }
-            foreach (Element column in elementColumns)
-            {
-                if (selectedIds.Contains(column.Id))
-                {
-                    selectedColumn.Add(column.Id);
-                }
+                result.AppendLine(ele.Category.Name + "\t" + ele.Name + "\t" + ele.Id);
             }
 
-            // Set the created element set as current select element set.
-            uidoc.Selection.SetElementIds(selectedWallIds);
-
-            if (0 != selectedWallIds.Count)
-            {
-                TaskDialog.Show("Revit", selectedWallIds.Count.ToString() + " Đối tượng Tường đã được chọn!");
-            }
-            else
-            {
-                TaskDialog.Show("Revit", "Không có đối tượng tường nào được chọn!");
-            }
-
-            uidoc.Selection.SetElementIds(selectedColumn);
-            if (0 != elementColumns.Count)
-            {
-                TaskDialog.Show("Revit", elementColumns.Count.ToString() + " Đối tượng Cột đã được chọn!");
-            }
-            else
-            {
-                TaskDialog.Show("Revit", "Không có đối tượng cột nào được chọn!");
-            }
-
+            MessageBox.Show("Tất cả các materials trong project là:\r\n" + result.ToString());
             return Result.Succeeded;
         }
     }
